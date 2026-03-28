@@ -1,0 +1,9 @@
+<div class="card">
+  <h2>Логи</h2>
+  <div class="actions">
+    <button class="btn" hx-get="/partials/logs" hx-target="#logs" hx-swap="innerHTML">Обновить логи</button>
+  </div>
+  <p class="muted">смещение={{ logs.next_offset }}{% if logs.truncated %} · обрезано по лимиту{% endif %}</p>
+  <pre class="logbox">{% for line in logs.lines %}{{ line }}
+{% endfor %}</pre>
+</div>

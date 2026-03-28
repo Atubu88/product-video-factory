@@ -1,0 +1,19 @@
+{
+  "name": "fashion_15s",
+  "target": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "pix_fmt": "yuv420p"
+  },
+  "scene_defaults": {
+    "transition": ". push_left",
+    "text_position": "bottom",
+    "fit": "cover",
+    "effect": "dynamic_photo_soft"
+  },
+  "durations_sec": [3.0, 4.0, 4.0, 4.0]
+}

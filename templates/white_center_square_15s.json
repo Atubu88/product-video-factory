@@ -1,0 +1,37 @@
+{
+  "name": "white_center_square_15s",
+  "layout": "white_center_square",
+  "target": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "pix_fmt": "yuv420p"
+  },
+  "scene_defaults": {
+    "transition": "push_left",
+    "fit": "cover",
+    "effect": "zoom_in_once",
+    "transition_duration": 0.25
+  },
+  "scenes_overrides": [
+    {
+      "effect": "zoom_in_once",
+      "transition": "flash_white_hard",
+      "transition_duration": 1
+    },
+    {
+      "effect": "zoom_out_once",
+      "transition": "fade",
+      "transition_duration": 1
+    },
+    {
+      "effect": "zoom_in_once",
+      "transition": "fade",
+      "transition_duration": 0.25
+    }
+  ],
+  "durations_sec": [5, 5, 5]
+}

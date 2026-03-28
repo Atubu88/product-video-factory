@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Панель управления (v2)</h1>
+
+  <section id="status"
+           hx-get="/partials/status"
+           hx-trigger="load, every 30s"
+           hx-swap="innerHTML">
+    {% include 'partials/status_card.html' %}
+  </section>
+
+  <section id="tasks">
+    {% include 'partials/tasks_table.html' %}
+  </section>
+
+  <section id="logs"
+           hx-get="/partials/logs"
+           hx-trigger="load"
+           hx-swap="innerHTML">
+    {% include 'partials/logs_panel.html' %}
+  </section>
+{% endblock %}

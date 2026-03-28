@@ -1,0 +1,62 @@
+<div class="card"
+     {% if client.status == 'running' %}
+     hx-get="/partials/client-status"
+     hx-trigger="every 3s"
+     hx-swap="outerHTML"
+     {% endif %}>
+  <h2>Создание видео для заказчика</h2>
+  <p class="muted">Простой поток: 1) загрузи фид, 2) выбери товар, 3) создай видео.</p>
+
+  <form class="context-form"
+        hx-post="/client/load-feed"
+        hx-target="#client-status"
+        hx-swap="innerHTML">
+    <label>URL фида
+      <input name="feed_url" value="{{ client.last_feed_url }}" placeholder="https://.../feed.xml" required />
+    </label>
+    <label>ID проекта (опционально, обычно не нужен)
+      <input name="new_job" value="" placeholder="по умолчанию создаётся автоматически" />
+    </label>
+    <button class="btn" type="submit">1) Загрузить товары из фида</button>
+  </form>
+
+  <form class="context-form"
+        hx-post="/client/run-feed"
+        hx-target="#client-status"
+        hx-swap="innerHTML">
+    <label>Товар
+      <select name="product_index" {% if not product_options %}disabled{% endif %}>
+        {% for p in product_options %}
+          <option value="{{ p.index }}" {% if p.index == client.last_product_index %}selected{% endif %}>{{ p.label }}</option>
+        {% endfor %}
+        {% if not product_options %}
+          <option value="0" selected>Сначала загрузи фид</option>
+        {% endif %}
+      </select>
+    </label>
+    <label>Стиль видео
+      <select name="template">
+        {% for t in template_options %}
+          <option value="{{ t }}" {% if t == client.last_template %}selected{% endif %}>{{ t }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="btn" type="submit" {% if not product_options %}disabled{% endif %}>3) Создать видео</button>
+  </form>
+
+  {% if client_message %}
+    <p class="notice">{{ client_message }}</p>
+  {% endif %}
+
+  <ul>
+    <li><strong>Состояние:</strong> {{ client.status }}</li>
+    <li><strong>Шаг:</strong> {{ client.message }}</li>
+    <li><strong>Проект:</strong> {{ client.last_job }}</li>
+    <li><strong>Товаров в списке:</strong> {{ product_options|length }}</li>
+    <li><strong>Ошибка:</strong> {{ client.last_error if client.last_error else '-' }}</li>
+  </ul>
+
+  {% if client.status == 'done' %}
+    <p class="notice">Готово. Файл: <code>jobs/{{ client.last_job }}/output/{{ client.last_job }}_final.mp4</code></p>
+  {% endif %}
+</div>

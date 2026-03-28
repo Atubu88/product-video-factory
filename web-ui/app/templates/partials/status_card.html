@@ -1,0 +1,10 @@
+<div class="card">
+  <h2>Статус системы</h2>
+  <ul>
+    <li><strong>Сервис:</strong> {{ status.service }}</li>
+    <li><strong>Состояние:</strong> {{ status.health }}</li>
+    <li><strong>Среда:</strong> {{ status.environment }}</li>
+    <li><strong>Аптайм:</strong> {{ status.uptime_seconds }}с</li>
+    <li><strong>Время (UTC):</strong> {{ status.now.isoformat() }}</li>
+  </ul>
+</div>

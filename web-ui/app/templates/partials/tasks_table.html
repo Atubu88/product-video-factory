@@ -1,0 +1,85 @@
+<div class="card"
+     {% if has_running %}
+     hx-get="/partials/tasks"
+     hx-trigger="every 3s"
+     hx-swap="outerHTML"
+     {% endif %}>
+  <h2>Фоновые задачи</h2>
+
+  <form class="context-form"
+        hx-post="/context"
+        hx-target="#tasks"
+        hx-swap="innerHTML">
+    <label>Job ID
+      <input name="job" value="{{ current_job }}" />
+    </label>
+    <label>Template
+      <input name="template" value="{{ current_template }}" />
+    </label>
+    {% if auth_enabled %}
+      <label>Токен
+        <input type="password" name="admin_token" id="admin_token" placeholder="WEBUI_ADMIN_TOKEN" />
+      </label>
+    {% else %}
+      <input type="hidden" name="admin_token" value="" />
+    {% endif %}
+    <button class="btn" type="submit">Применить контекст</button>
+  </form>
+
+  {% if action_message %}
+    <p class="notice">{{ action_message }}</p>
+  {% endif %}
+  {% if has_running %}
+    <p class="muted">Автообновление включено (задачи выполняются)</p>
+  {% else %}
+    <p class="muted">Автообновление выключено (нет активных задач)</p>
+  {% endif %}
+
+  <table>
+    <thead>
+      <tr>
+        <th>задача</th>
+        <th>команда</th>
+        <th>статус</th>
+        <th>последний старт</th>
+        <th>последнее завершение</th>
+        <th>длительность (с)</th>
+        <th>запусков</th>
+        <th>ошибка</th>
+        <th>действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in tasks %}
+      <tr>
+        <td>{{ t.name }}</td>
+        <td><code>{{ t.command_preview }}</code></td>
+        <td>{{ t.status }}</td>
+        <td>{{ t.last_started_at.isoformat() if t.last_started_at else '-' }}</td>
+        <td>{{ t.last_finished_at.isoformat() if t.last_finished_at else '-' }}</td>
+        <td>{{ t.last_duration_seconds if t.last_duration_seconds is not none else '-' }}</td>
+        <td>{{ t.run_count }}</td>
+        <td>{{ t.last_error if t.last_error else '-' }}</td>
+        <td class="actions">
+          <button
+            hx-post="/tasks/{{ t.name }}/start"
+            hx-include="#admin_token"
+            hx-target="#tasks"
+            hx-swap="innerHTML"
+            class="btn">
+            Запустить
+          </button>
+          <button
+            hx-post="/tasks/{{ t.name }}/stop"
+            hx-include="#admin_token"
+            hx-target="#tasks"
+            hx-swap="innerHTML"
+            class="btn btn-danger">
+            Остановить
+          </button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

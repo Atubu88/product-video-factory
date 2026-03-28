@@ -1,0 +1,19 @@
+{
+  "name": "all_effects_photo",
+  "target": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "pix_fmt": "yuv420p"
+  },
+  "scene_defaults": {
+    "transition": "cut",
+    "text_position": "bottom",
+    "fit": "cover",
+    "effect": "none"
+  },
+  "durations_sec": [3, 3, 3, 3, 3, 3]
+}

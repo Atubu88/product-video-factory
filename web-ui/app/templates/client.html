@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Сборка видео для заказчика</h1>
+  <p class="muted">Минимальный интерфейс: загрузи фид, выбери товар и нажми «Создать видео». Job ID создаётся автоматически.</p>
+
+  <div id="client-status"
+       hx-get="/partials/client-status"
+       hx-trigger="load"
+       hx-swap="innerHTML">
+    {% include 'partials/client_status.html' %}
+  </div>
+{% endblock %}
